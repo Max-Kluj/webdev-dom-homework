@@ -67,5 +67,159 @@
     "use strict";
     // Код писать здесь
     console.log("It works!");
+
+    const addFormNameEl = document.querySelector('.add-form-name');
+    const addFormTextEl = document.querySelector('.add-form-text');
+    const addFormButtonEl = document.querySelector('.add-form-button');
+    const commentsEl = document.querySelector('.comments');
+    
+
+    addFormNameEl.addEventListener('focus', () =>{
+
+      addFormNameEl.classList.remove("error");
+    });
+
+    addFormTextEl.addEventListener('focus', () =>{
+
+      addFormTextEl.classList.remove("error");
+    });
+
+    addFormButtonEl.addEventListener('click', () =>{
+      let hasError = false;
+
+      if (addFormNameEl.value.trim() === '') {
+        addFormNameEl.classList.add('error');
+        hasError = true;
+      }
+
+      if (addFormTextEl.value.trim() === '') {
+        addFormTextEl.classList.add('error');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      const date = new Date();
+      let optionsDate = {day: '2-digit', month: '2-digit', year:'2-digit'};
+      let optionsTime = {hour: '2-digit', minute: '2-digit'};
+      const dateForComment = `${date.toLocaleDateString('ru-RU', optionsDate)} ${date.toLocaleTimeString('ru-RU', optionsTime)}`;
+    
+
+    const template = `
+      <li class="comment">
+          <div class="comment-header">
+            <div>${addFormNameEl.value}</div>
+            <div>${dateForComment}</div>
+          </div>
+          <div class="comment-body">
+            <div class="comment-text">${addFormTextEl.value}</div>
+          </div>
+          <div class="comment-footer">
+            <div class="likes">
+              <span class="likes-counter">0</span>
+              <button class="like-button"></button>
+            </div>
+          </div>
+        </li>`
+
+    commentsEl.innerHTML += template;
+
+    addFormNameEl.value = '';
+    addFormTextEl.value = '';
+
+    });
+
+    commentsEl.addEventListener('click', (event) => {
+      if (event.target.classList.contains('like-button')){
+        const counterEl = event.target.parentElement.querySelector('.likes-counter');
+        counterEl.textContent = Number(counterEl.textContent) + 1;
+      }
+    });
+
+    // const addFormButtonEl = document.querySelector('.add-form-button');
+    // const addFormNameEl = document.querySelector('.add-form-name');
+    // const addFormTextEl = document.querySelector('.add-form-text');
+    // const commentsEl = document.querySelector('.comments');
+    // const commentEl = document.querySelector('.comment');
+
+    // addFormNameEl.addEventListener('focus', () =>{
+
+    //     addFormNameEl.classList.remove("error");
+    // });
+
+    // addFormTextEl.addEventListener('focus', () =>{
+
+    //     addFormTextEl.classList.remove("error");
+    // });
+
+    // addFormButtonEl.addEventListener('click', () =>{
+
+    // let hasError = false;
+
+    // if (addFormNameEl.value.trim() === '') {
+    //   addFormNameEl.classList.add('error');
+    //   hasError = true;
+    // }
+
+    // if (addFormTextEl.value.trim() === '') {
+    //   addFormTextEl.classList.add('error');
+    //   hasError = true;
+    // }
+
+    // if (hasError) return;
+
+    // const listEl = document.createElement("li");
+    // commentsEl.appendChild(listEl);
+    // listEl.classList.add("comment");
+
+    // const commentHeaderEl = document.createElement("div");
+    // listEl.appendChild(commentHeaderEl);
+    // commentHeaderEl.classList.add("comment-header");
+
+    // const nameEl = document.createElement("div");
+    // commentHeaderEl.appendChild(nameEl);
+    // nameEl.textContent = addFormNameEl.value;
+
+    // const dataEl = document.createElement("div");
+    // commentHeaderEl.appendChild(dataEl);
+    // dataEl.textContent = new Date().toLocaleString('ru-RU');
+
+    // const commentBodyEl = document.createElement("div");
+    // listEl.appendChild(commentBodyEl);
+    // commentBodyEl.classList.add("comment-body");
+
+    // const commentTextEl = document.createElement("div");
+    // commentBodyEl.appendChild(commentTextEl);
+    // commentTextEl.classList.add("comment-text");
+    // commentTextEl.textContent = addFormTextEl.value;
+
+    // const commentFooterEl = document.createElement("div");
+    // listEl.appendChild(commentFooterEl);
+    // commentFooterEl.classList.add("comment-footer");
+
+    // const likesEl = document.createElement("div");
+    // commentFooterEl.appendChild(likesEl);
+    // likesEl.classList.add("likes");
+
+    // const likesCounterEl = document.createElement("span");
+    // likesEl.appendChild(likesCounterEl);
+    // likesCounterEl.classList.add("likes-counter");
+    // likesCounterEl.textContent = "0";
+
+    // const likeButtonEl = document.createElement("button");
+    // likesEl.appendChild(likeButtonEl);
+    // likeButtonEl.classList.add("like-button", "-active-like");
+
+    // likeButtonEl.addEventListener('click', () => {
+    // likesCounterEl.textContent = Number(likesCounterEl.textContent) + 1;
+    // });
+
+    // addFormNameEl.value = '';
+    // addFormTextEl.value = '';
+
+    // });
+
+    
+
   </script>
 </html>
